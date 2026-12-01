@@ -74,15 +74,4 @@ function exportAudio() {
   if (!mr) return;
   recSave(() => scribeAsk(() => sendMode(true))); // after the transcription window: straight to Send (no extra click)
 }
-// Reminder first: two questions, and only when both are ticked does the export run
-function expAsk(on) {
-  $("expDlg").hidden = !on;
-  if (on) { $("expForm").querySelectorAll("input[type=checkbox]").forEach((c) => (c.checked = false)); $("expOk").disabled = true; }
-  console.log(`[export] reminder ${on ? "open" : "closed"}`);
-}
-$("audioBtn").onclick = () => { if (mr) expAsk(true); };
-$("expForm").onchange = () => ($("expOk").disabled = ![...$("expForm").querySelectorAll("input[type=checkbox]")].every((c) => c.checked)); // all ticked
-$("expForm").onsubmit = (e) => { e.preventDefault(); if ($("expOk").disabled) return; expAsk(false); exportAudio(); };
-$("expClose").onclick = $("expCancel").onclick = () => expAsk(false);
-$("expDlg").onclick = (e) => { if (e.target === $("expDlg")) expAsk(false); };
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("expDlg").hidden) expAsk(false); });
+$("audioBtn").onclick = exportAudio; // no checklist any more: straight to the export

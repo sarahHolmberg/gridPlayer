@@ -8,6 +8,7 @@
 
 <div id="win">
   <header id="titlebar">
+    <button id="stepBack" hidden title="Back to the previous step">◂ Back</button>
     <div id="title">Grid Player</div>
     <div id="net" title="Internet light: red = this app is not using the internet, green = it is using it right now"><i></i></div>
     <button id="menuBtn" class="icon" title="More: help, update, settings, keys" aria-haspopup="true" aria-expanded="false">⋯</button>
@@ -93,25 +94,6 @@
         <button id="toSendBtn" class="link" title="Go to Send without exporting the audio again">Skip to Send ▸</button>
       </section>
 
-      <!-- Step 4: send (send.js): the trimmed video + the transcript, through the website, to the comic server -->
-      <section class="card needs-video send-only" id="sendCard">
-        <h3>Send to Studio Mirrors</h3>
-        <div id="sendWhat"></div>
-        <div class="fld">1. The video <span id="sendVideo">…</span></div>
-        <div class="row"><button id="watchBtn" type="button" disabled title="Play exactly what will be sent">▶ Watch it</button>
-          <label class="chip" id="watchTick" title="Watch it to the end first"><input type="checkbox" id="watchOk" disabled> I watched it: it plays and it is the right part</label></div>
-        <label class="fld">2. The transcript <small>Paste the text from TurboScribe / UniScribe, as it came out: with the name, the
-          username (e.g. "username lena underscore xr") and "Caption, …" if there is one.</small>
-          <textarea id="sendText" rows="6" maxlength="50000" placeholder="Paste the transcribed text here"></textarea></label>
-        <div class="row between"><button id="sendTxtBtn" type="button" title="Use a .txt file instead of pasting">📄 Load .txt</button><span id="sendCount"></span></div>
-        <input type="file" id="sendTxtFile" accept=".txt,text/plain" hidden>
-        <label class="fld" id="sendCodeRow">Your code <input type="password" id="sendCode" autocomplete="off"></label>
-        <div class="small" id="sendCodeSaved" hidden>Your code is saved · <button type="button" id="sendCodeChange" class="link">change</button></div>
-        <div id="sendMsg" role="status"></div>
-        <button id="sendBtn" class="primary wide" title="Send the video and the transcript to Studio Mirrors">📨 3. Send to Studio Mirrors</button>
-        <button id="sendRetry" class="wide" hidden title="Try again now instead of waiting">↻ Try again now</button>
-        <button id="sendBack" class="link" title="Back to recording">◂ Back to record</button>
-      </section>
 
       <div id="status">
         <span id="stText">Ready</span>
@@ -262,28 +244,39 @@
   <div id="scribeBox">
     <div id="scribeTitle"><span>Transcribe the recording</span><button class="icon" id="scribeClose" title="Close">✕</button></div>
     <div id="scribeBody">
-      <p><b>Which website did you use LAST to transcribe?</b><br><small>The other one opens in an incognito window.</small></p>
+      <p><b>Which website do you want to transcribe with?</b><br><small>It opens in an incognito window. Transcribe the
+        recording there, then paste the text in Send.</small></p>
       <div class="row" id="scribeChoices"></div>
-      <p id="scribeHint" class="small"></p>
       <div id="scribeMsg" role="status"></div>
       <div class="row"><button id="scribeSkip" class="quiet">Skip</button></div>
     </div>
   </div>
 </div>
 
-<!-- After choosing the site (scribe.js): transcribe like last time and send the TEXT; the button opens the other site -->
-<div id="transDlg" hidden>
-  <div id="transBox">
-    <div id="transTitle"><span>Now transcribe the recording</span><button class="icon" id="transClose" title="Close">✕</button></div>
-    <div id="transBody">
-      <p class="big">We now need you to <b>transcribe the video like you were doing last time</b>, and send the
-        <b>transcribed text</b> instead of the recording.</p>
-      <button id="transGo" class="primary"></button>
-      <small>It opens in an incognito window. Then paste the text in step 4 (Send).</small>
-      <div id="transMsg" role="status"></div>
+<!-- Step 4: send (send.js), a window of its own (scrolls inside, so nothing is out of reach at the bottom):
+     the trimmed video + the transcript, through the website, to the comic server -->
+<div id="sendDlg" class="send-only">
+  <div id="sendBox">
+    <div id="sendTitle"><button id="sendBack" title="Back to recording">◂ Back to record</button><span>Send to Studio Mirrors</span></div>
+    <div id="sendCard">
+        <div id="sendWhat"></div>
+        <div class="fld">1. The video <span id="sendVideo">…</span></div>
+        <div class="row"><button id="watchBtn" type="button" disabled title="Play exactly what will be sent">▶ Watch it</button>
+          <label class="chip" id="watchTick" title="Watch it to the end first"><input type="checkbox" id="watchOk" disabled> I watched it: it plays and it is the right part</label></div>
+        <label class="fld">2. The transcript <small>Paste the text from TurboScribe / UniScribe, as it came out: with the name, the
+          username (e.g. "username lena underscore xr") and "Caption, …" if there is one.</small>
+          <textarea id="sendText" rows="6" maxlength="50000" placeholder="Paste the transcribed text here"></textarea></label>
+        <div class="row between"><button id="sendTxtBtn" type="button" title="Use a .txt file instead of pasting">📄 Load .txt</button><span id="sendCount"></span></div>
+        <input type="file" id="sendTxtFile" accept=".txt,text/plain" hidden>
+        <label class="fld" id="sendCodeRow">Your code <input type="password" id="sendCode" autocomplete="off"></label>
+        <div class="small" id="sendCodeSaved" hidden>Your code is saved · <button type="button" id="sendCodeChange" class="link">change</button></div>
+        <div id="sendMsg" role="status"></div>
+        <button id="sendBtn" class="primary wide" title="Send the video and the transcript to Studio Mirrors">📨 3. Send to Studio Mirrors</button>
+        <button id="sendRetry" class="wide" hidden title="Try again now instead of waiting">↻ Try again now</button>
     </div>
   </div>
 </div>
+
 
 <!-- ▶ Watch it (send.js): exactly the cut that will be sent; watched to the end = the tick can be ticked -->
 <div id="watchDlg" hidden>
@@ -297,18 +290,6 @@
   </div>
 </div>
 
-<!-- Export audio reminder: both boxes ticked -> the export runs (recording.js) -->
-<div id="expDlg" hidden>
-  <div id="expBox">
-    <div id="expTitle"><span>Before you export</span><button class="icon" id="expClose" title="Close">✕</button></div>
-    <form id="expForm">
-      <label><input type="checkbox" id="expCaption"> <span>I have recorded the caption <small>(say <b>"caption"</b> first, then: what was hard for you, what you had to think about while recording this session, and what you liked about it)</small></span></label>
-      <label><input type="checkbox" id="expSteps"> <span>I have done the steps</span></label>
-      <label><input type="checkbox" id="expName"> <span>I have said the name <small>(say <b>"username"</b>, then click <b>🔤 Say name</b>, again if needed, until the name has been said out loud)</small></span></label>
-      <div class="row"><button type="submit" id="expOk" class="primary" disabled>⬇ Export audio</button><button type="button" id="expCancel" class="quiet">Cancel</button></div>
-    </form>
-  </div>
-</div>
 
 <!-- Update from GitHub: filled by the script below. Only goes online when you open it or click Check. -->
 <div id="upd" hidden>

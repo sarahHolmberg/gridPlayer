@@ -3,14 +3,15 @@
 
 // CHANGE HERE with every update: a new WHATS_NEW_VERSION (any new text, the date is easiest) and the two newest changes.
 // Everyone who has not seen this version yet gets the window once.
-const WHATS_NEW_VERSION = "2026-11-23";
+const WHATS_NEW_VERSION = "2026-12-01";
 const WHATS_NEW = [ // CHANGE HERE: only the TWO newest changes (put the new one first, remove the oldest)
-  ["Check for updates every time", [
-    "The Grid Player opens after ⟳ Check for updates. It goes online only when you click.",
+  ["Send is a window, and ◂ Back is always there", [
+    "Send now opens in its own window, so nothing is cut off at the bottom.",
+    "The ◂ Back button at the top left always takes you one step back (Send → Record → Trim).",
   ]],
-  ["Less to click", [
-    "After Done, the video is cleared and you start again from Open a video. After Export audio the app goes to Send by itself.",
-    "In Send, ▶ Watch it plays exactly what will be sent; tick “I watched it” to send. Grid and Names switches are in the ⋯ menu.",
+  ["Simpler export", [
+    "Export audio no longer asks for the checklist.",
+    "Then click the transcription website you want: that one opens (in incognito).",
   ]],
 ];
 

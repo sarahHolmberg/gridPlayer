@@ -30,6 +30,7 @@ const sendUrl = () => SERVERS[linksServer]?.replace(/links-api$/, "task"); // nu
 
 function sendMode(on) {
   document.body.classList.toggle("send-mode", on);
+  stepBackUpdate();
   if (on) {
     v.pause();
     const it = links[0];
@@ -238,5 +239,14 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("askDone").hid
 
 $("toSendBtn").onclick = () => sendMode(true);
 $("sendBack").onclick = () => sendMode(false);
+
+// ---- ◂ Back in the title bar: always there, goes one step back (Send -> Record -> Trim) ----
+function stepBackUpdate() {
+  const b = $("stepBack"), body = document.body.classList;
+  if (!body.contains("has-video")) b.hidden = true;
+  else if (body.contains("send-mode")) { b.hidden = false; b.textContent = "◂ Back to record"; b.onclick = () => sendMode(false); }
+  else if (!trimMode) { b.hidden = false; b.textContent = "◂ Back to trim"; b.onclick = goTrim; }
+  else b.hidden = true; // trimming is the first step
+}
 $("sendBtn").onclick = () => sendIt(false);
 $("sendRetry").onclick = () => sendIt(true);

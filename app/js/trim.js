@@ -37,6 +37,7 @@ function setMode(trim) {
   v.pause();
   if (!trim) v.currentTime = tIn; // start the trimmed clip at its In point
   fit(); updateStatus(); reclaim();
+  if (typeof stepBackUpdate === "function") stepBackUpdate(); // the ◂ Back button in the title bar (send.js)
   console.log(`[mode] ${trim ? "trim" : "grid"} range=${tIn.toFixed(3)}..${rangeEnd().toFixed(3)}`);
 }
 const goGrid = () => { if (v.duration) setMode(false); };
