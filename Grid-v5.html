@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Grid-v5.html -->
-<!-- NOT NEW: existing file, changed (minimal redesign: the side panel only shows the Next link and the step you are on (open a video, trim, record); everything else is in the ⋯ menu at the top right. Everything else lives in the app/ folder) -->
+<!-- NOT NEW: existing file, changed (minimal redesign: the side panel only shows the Next link and the step you are on (open a video, record); everything else is in the ⋯ menu at the top right. Everything else lives in the app/ folder) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grid Player</title>
@@ -26,7 +26,6 @@
       </div>
       <!-- Stage info (help.js): one eye per stage, only the one for the stage you are on shows -->
       <button class="eye no-video-only" data-info="download" title="How to: download the video and open it here">👁</button>
-      <button class="eye needs-video trim-only" data-info="trim" title="How to: trim">👁</button>
       <button class="eye needs-video grid-only" data-info="actions" title="How to: record the actions">👁</button>
       <button class="eye needs-video send-only" data-info="send" title="How to: send it to Studio Mirrors">👁</button>
       <!-- The current link's picture (links.js): small, bottom left of the video; click = full size -->
@@ -35,7 +34,7 @@
       <label id="openHint" class="no-video-only" for="file"><b>📂 Open a video</b><span>or drop it anywhere</span></label>
     </div>
 
-    <!-- Beat timeline (trim and recording steps; can be folded away in the recording step): the sound scrolls past the middle line, with the beat grid over it -->
+    <!-- Beat timeline (recording step; can be folded away): the sound scrolls past the middle line, with the beat grid over it -->
     <div id="tl" class="needs-video">
       <canvas id="tlCanvas" title="Drag to scrub · click to jump · scroll to zoom"></canvas>
       <div id="tlMsg"></div>
@@ -69,21 +68,9 @@
         </div>
       </section>
 
-      <!-- Step 1: trim -->
-      <section class="card needs-video trim-only">
-        <h3>Trim</h3>
-        <div class="row">
-          <button id="inBtn" title="Set In point at current time">[ In <kbd>I</kbd></button>
-          <button id="outBtn" title="Set Out point at current time">Out ] <kbd>O</kbd></button>
-          <button id="clrBtn" class="quiet" title="Clear trim">Clear <kbd>X</kbd></button>
-        </div>
-        <div id="trimInfo"></div>
-        <button id="goBtn" class="primary wide" disabled title="Use this range and continue (Enter)">✂ Trim &amp; continue <kbd>Enter</kbd></button>
-      </section>
-
       <!-- Step 2: record -->
       <section class="card needs-video grid-only" id="recCard">
-        <div class="cardHead"><h3>Record</h3><button id="backBtn" class="link" title="Back to trimming (T)">✂ Back to trim</button></div>
+        <div class="cardHead"><h3>Record</h3></div>
         <div class="row">
           <button id="recBtn" data-st="idle" title="Record / Pause / Resume (R)"></button>
           <span id="recLbl">Rec</span>
@@ -130,13 +117,12 @@
   <div class="keys">
     <span class="grid-only"><kbd>R</kbd> record / pause rec<br></span>
     <kbd>Space</kbd> play / pause video<br>
-    <span class="trim-only"><kbd>I</kbd> / <kbd>O</kbd> in / out · <kbd>X</kbd> clear · <kbd>Enter</kbd> trim &amp; continue<br></span>
     <kbd>A</kbd> slower · <kbd>D</kbd> faster<br>
     <kbd>←</kbd> / <kbd>→</kbd> fine step · <kbd>Shift</kbd> 1 s <span>(Snap on: one beat · <kbd>Shift</kbd> one bar)</span><br>
     <span><kbd>B</kbd> tap the beat · <kbd>K</kbd> beat 1 here · <kbd>S</kbd> snap on / off<br></span>
     <span class="grid-only">Click a cell: the cell + time are spoken into the recording<br></span>
     <span class="grid-only"><kbd>M</kbd> say the name: "name bubble" + the name spelled out, into the recording<br></span>
-    <span class="grid-only"><kbd>G</kbd> grid · <kbd>N</kbd> names · <kbd>Q</kbd> steps · <kbd>T</kbd> back to trim<br></span>
+    <span class="grid-only"><kbd>G</kbd> grid · <kbd>N</kbd> names · <kbd>Q</kbd> steps<br></span>
     <kbd>L</kbd> loop · <kbd>H</kbd> hide the side panel
   </div>
 </div>

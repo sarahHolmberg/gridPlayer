@@ -71,7 +71,7 @@ function tlDraw() {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, W, H);
 
-  // outside the trimmed part (In -> Out): darker. In the trim step the In / Out points are drawn as green / red lines.
+  // outside the trimmed part (0 -> 18.5 s): darker
   g.fillStyle = "#0b0b0a"; g.fillRect(0, 0, W, H);
   const a = Math.max(0, toX(tIn)), b = Math.min(W, toX(rangeEnd() || v.duration || 0));
   if (b > a) { g.fillStyle = "#171716"; g.fillRect(a, 0, b - a, H); }
@@ -98,11 +98,6 @@ function tlDraw() {
     if (bar) { g.fillStyle = k === 0 ? "#ff5a5f" : "#e8e8e3"; g.fillText(String(Math.floor(k / 4) + 1), x + 4, 2); }
   }
 
-  if (trimMode) {
-    if (tIn > 0) { g.fillStyle = "#3fd13f"; g.fillRect(Math.round(toX(tIn)) - 1, 0, 2, H); g.fillText("IN", toX(tIn) + 4, H - 14); }
-    if (tOut !== null) { g.fillStyle = "#ff5a5f"; g.fillRect(Math.round(toX(tOut)) - 1, 0, 2, H); g.fillText("OUT", toX(tOut) - 26, H - 14); }
-  }
-
   // the middle line = now
   g.fillStyle = "#fcb83c"; g.fillRect(mid - 1, 0, 2, H);
   g.beginPath(); g.moveTo(mid - 6, 0); g.lineTo(mid + 6, 0); g.lineTo(mid, 7); g.fill();
@@ -113,8 +108,8 @@ function tlDraw() {
 }
 (function tlLoop() { if (document.body.classList.contains("has-video") && !tlFolded()) tlDraw(); requestAnimationFrame(tlLoop); })();
 
-// ---- Fold away (recording step only; the trim step always shows it). Remembered in this browser. ----
-const tlFolded = () => !trimMode && $("tl").classList.contains("folded");
+// ---- Fold away (recording step). Remembered in this browser. ----
+const tlFolded = () => $("tl").classList.contains("folded");
 function tlFold(on) {
   $("tl").classList.toggle("folded", on);
   $("tlFold").textContent = on ? "▴ Beat timeline" : "▾ Hide";

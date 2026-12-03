@@ -21,9 +21,9 @@ const LINKS = {
 const FLOW = [
   ["Fetch Instagram links", "fetch"],
   ["Download Instagram video", "download"],
-  ["Open video and trim", "(do it in this app)"],
+  ["Open video (it is cut at 18.5 s by itself)", "(do it in this app)"],
   ["Talk and describe action, and record", "(do it in this app)"],
-  ["Export recording and trim video", "(do it in this app)"],
+  ["Export recording", "(do it in this app)"],
   ["Send videos and copy link", "send"],
   ["Delete videos from the link list", "del"],
 ];
@@ -48,18 +48,13 @@ const INFO = {
     text: "Copy the Next link, open it, and download the video with the FastDL extension. Then drop the video on this window (or click Open a video).",
     videos: [{ label: "Download and open", src: "app/info/1-download.mp4" }],
   },
-  trim: {
-    title: "2 · Trim",
-    text: "Play to where the dance starts and press I, then where it ends and press O. Check it, then press Enter (Trim & continue).",
-    videos: [{ label: "Trim on the beat", src: "app/info/2-trim.mp4" }],
-  },
   send: {
-    title: "4 · Send to Studio Mirrors",
+    title: "3 · Send to Studio Mirrors",
     text: "Paste the transcript (the text from TurboScribe / UniScribe) and click Send: the trimmed video and the transcript go to Studio Mirrors together. Then it asks if you are done: click Done and type your code.",
     videos: [{ label: "Upload, then Done", src: "app/info/5-upload-done.mp4" }],
   },
   actions: {
-    title: "3 · Record the actions",
+    title: "2 · Record the actions",
     text: "Press R to record. Say the action, then click the target cell: the app says the cell and the time into the recording. Press M to spell the name. When you are done, click Export audio: it saves the recording and opens the transcription website, then the app goes to Send.",
     videos: [
       { label: "Record the actions", src: "app/info/3-actions.mp4" },

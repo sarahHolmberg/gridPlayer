@@ -80,7 +80,7 @@ function sayName() {
 $("nameBtn").onclick = sayName;
 
 $("grid").addEventListener("click", (e) => {
-  const t = Math.max(0, v.currentTime - (trimMode ? 0 : tIn)); // the moment of the click, the same time as the clock
+  const t = Math.max(0, v.currentTime - tIn); // the moment of the click, the same time as the clock
   const g = $("grid");
   if (announcing || !clipBufs.size) {
     g.classList.remove("refuse"); void g.offsetWidth; g.classList.add("refuse"); // restart the dim

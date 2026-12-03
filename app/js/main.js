@@ -4,7 +4,7 @@
 // Time with millisecond precision (0.124 s), refreshed every screen frame
 (function tick() {
   clampToTrim();
-  $("time").textContent = Math.max(0, v.currentTime - (trimMode ? 0 : tIn)).toFixed(3) + " s";
+  $("time").textContent = Math.max(0, v.currentTime - tIn).toFixed(3) + " s";
   const s = recElapsed();
   $("recTime").textContent = Math.floor(s / 60) + ":" + (s % 60).toFixed(1).padStart(4, "0");
   requestAnimationFrame(tick);
@@ -29,8 +29,7 @@ function unloadVideo() {
   v.pause(); v.removeAttribute("src"); v.load();
   currentFile = null; $("file").value = ""; // the same file can be opened again
   document.body.classList.remove("has-video", "send-mode");
-  clearTrim(); setMode(true);
-  $("goBtn").disabled = true;
+  clearTrim();
   $("title").textContent = "Grid Player";
   updateStatus();
   console.log("[file] video cleared after Done");
@@ -38,9 +37,8 @@ function unloadVideo() {
 
 v.addEventListener("loadedmetadata", () => {
   document.body.classList.add("has-video"); // shows the playback / trim / record cards (grid.css)
-  clearTrim(); // new video -> reset trim
-  $("goBtn").disabled = false;
-  setMode(true); // every new video starts at the trim stage
+  autoTrim(); // every video is cut at 18.5 s (trim.js)
+  setMode(); // straight to recording the actions
   fit();
   updateStatus();
   console.log(`[video] ${v.videoWidth}x${v.videoHeight}, ${v.duration.toFixed(3)}s`);
@@ -48,7 +46,6 @@ v.addEventListener("loadedmetadata", () => {
 
 ["n", "op", "show", "lbl"].forEach((id) => ($(id).oninput = drawGrid));
 
-document.body.classList.add("trim-mode");
 setSpeed(1);
 drawGrid();
 fit();

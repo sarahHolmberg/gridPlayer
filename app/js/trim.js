@@ -1,53 +1,30 @@
-// app/js/trim.js: Trim stage: In / Out, trim & continue, playback kept inside [In, Out], fine stepping, Export trim video (needs grid-trim.js).
+// app/js/trim.js: Automatic trim at 18.5 s (playback kept inside it), fine stepping, the skip button, cutting the file (needs grid-trim.js).
 // Part of Grid Player, loaded by Grid-v5.html with a plain <script> (no modules, so it also works opened from disk).
 
-// ---- Trim: non-destructive. No re-encoding, no export: playback is simply confined to [In, Out]. ----
-// The clock shows time relative to In, so the clip behaves like a shorter video starting at 0.
-let tIn = 0, tOut = null; // tOut = null -> end of video
-// Stage 1 (trimMode): whole video is playable so you can pick In/Out freely.
-// Stage 2: playback is confined to [In, Out]. Nothing is encoded or downloaded.
-let trimMode = true;
-const lo = () => (trimMode ? 0 : tIn);
-const hi = () => ((trimMode ? v.duration : tOut ?? v.duration)) || 0;
+// ---- Trim: automatic. Every video is cut at 18.5 s: no trim step, nobody picks In / Out. ----
+// Nothing is encoded here: playback is simply kept inside [0, 18.5 s]; Send cuts the file at the end (send.js).
+const TRIM_END = 18.5; // CHANGE HERE: where every video ends (seconds). A shorter video keeps its whole length.
+let tIn = 0, tOut = null; // tOut = null -> end of video (the video is shorter than TRIM_END)
+const lo = () => tIn;
+const hi = () => (tOut ?? v.duration) || 0;
 const rangeEnd = () => (tOut ?? v.duration) || 0;
 
-function updateTrim() {
-  const trimmed = tIn > 0 || tOut !== null;
-  $("trimInfo").textContent = trimmed ? `${tIn.toFixed(3)} → ${rangeEnd().toFixed(3)} (${(rangeEnd() - tIn).toFixed(3)} s)` : "";
-  $("inBtn").classList.toggle("on", tIn > 0);
-  $("outBtn").classList.toggle("on", tOut !== null);
-  console.log(`[trim] in=${tIn.toFixed(3)} out=${tOut === null ? "end" : tOut.toFixed(3)}`);
+function autoTrim() {
+  tIn = 0;
+  tOut = v.duration > TRIM_END ? TRIM_END : null;
+  console.log(`[trim] automatic: 0 -> ${rangeEnd().toFixed(3)} s`);
 }
-function setIn() {
-  tIn = v.currentTime;
-  if (tOut !== null && tOut <= tIn) tOut = null;
-  updateTrim();
-}
-function setOut() {
-  tOut = v.currentTime;
-  if (tOut <= tIn) tIn = 0;
-  updateTrim();
-}
-function clearTrim() { tIn = 0; tOut = null; updateTrim(); }
+function clearTrim() { tIn = 0; tOut = null; }
 
-function setMode(trim) {
-  trimMode = trim;
-  document.body.classList.toggle("trim-mode", trim);
-  document.body.classList.remove("send-mode"); // trim or record: never the send step (send.js)
+// Goes to the recording step (the only step before Send)
+function setMode() {
+  document.body.classList.remove("send-mode"); // never the send step (send.js)
   v.pause();
-  if (!trim) v.currentTime = tIn; // start the trimmed clip at its In point
+  v.currentTime = tIn;
   fit(); updateStatus(); reclaim();
   if (typeof stepBackUpdate === "function") stepBackUpdate(); // the ◂ Back button in the title bar (send.js)
-  console.log(`[mode] ${trim ? "trim" : "grid"} range=${tIn.toFixed(3)}..${rangeEnd().toFixed(3)}`);
 }
-const goGrid = () => { if (v.duration) setMode(false); };
-const goTrim = () => setMode(true);
-$("goBtn").onclick = goGrid;
-$("backBtn").onclick = goTrim;
 
-$("inBtn").onclick = setIn;
-$("outBtn").onclick = setOut;
-$("clrBtn").onclick = clearTrim;
 // Starting playback from the end of the clip restarts it at In
 v.onplay = () => { if (v.currentTime >= hi() - 0.05) v.currentTime = lo(); };
 

@@ -24,8 +24,6 @@ body { margin: 0; overflow: hidden; font: 13px/1.4 system-ui, -apple-system, "Se
 /* ---------- Show only what the current step needs ---------- */
 body:not(.has-video) .needs-video, body:not(.has-video) #wrap { display: none !important; } /* nothing to trim before a video is open */
 body.has-video .no-video-only { display: none !important; }
-body.trim-mode .grid-only, body.trim-mode #grid { display: none !important; }
-body:not(.trim-mode) .trim-only { display: none !important; }
 body:not(.send-mode) .send-only { display: none !important; } /* step 4: send (send.js) */
 body.send-mode #recCard, body.send-mode .eye[data-info=actions] { display: none !important; }
 body.send-mode #grid { pointer-events: none !important; } /* nothing to click on the grid when sending */
@@ -88,7 +86,7 @@ video { display: block; width: 100%; height: 100%; }
 .cell span { position: absolute; top: 2px; left: 3px; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000;
              font: bold calc(100cqw / var(--n) * 0.26) monospace; }
 /* Grid view: click a cell = the cell + time are spoken into the recording (announce.js). Untick Grid (G) to reach the video's own controls. */
-body:not(.trim-mode) #grid { pointer-events: auto; cursor: crosshair; }
+#grid { pointer-events: auto; cursor: crosshair; }
 .cell:hover { background: rgba(255,255,255,.15); }
 .cell.hit { background: rgba(252,184,60,.6); }
 #grid.refuse { animation: refuse .4s; } /* a click while it is still speaking is ignored: the grid dims */
@@ -100,8 +98,8 @@ body:not(.trim-mode) #grid { pointer-events: auto; cursor: crosshair; }
 
 /* ---------- Beat timeline (grid view): the sound scrolls past the middle line, beat grid over it ---------- */
 #tl { flex: none; height: 150px; display: flex; flex-direction: column; background: #0b0b0a; border-top: 1px solid #262624; color: #d8d8d2; position: relative; }
-body:not(.trim-mode) #tl.folded { height: auto; } /* recording step: folded = only the button bar */
-body:not(.trim-mode) #tl.folded > :not(#tlBar), body:not(.trim-mode) #tl.folded #tlBar > :not(#tlFold) { display: none; }
+#tl.folded { height: auto; } /* recording step: folded = only the button bar */
+#tl.folded > :not(#tlBar), #tl.folded #tlBar > :not(#tlFold) { display: none; }
 #tlCanvas { flex: 1; min-height: 0; width: 100%; cursor: grab; touch-action: none; }
 #tlCanvas:active { cursor: grabbing; }
 #tlMsg { position: absolute; left: 0; right: 0; top: 46px; text-align: center; font-size: 12px; color: #9a9a92; pointer-events: none; }
@@ -136,8 +134,6 @@ body.hide-side #side { display: none; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .card h3 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .cardHead { display: flex; align-items: center; justify-content: space-between; margin: -4px -6px -4px 0; }
-#trimInfo { font: 12px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
-#trimInfo:empty { display: none; }
 #status { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; padding: 0 2px; font-size: 11px; color: var(--muted); }
 #stText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

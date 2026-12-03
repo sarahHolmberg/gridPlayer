@@ -240,13 +240,12 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("askDone").hid
 $("toSendBtn").onclick = () => sendMode(true);
 $("sendBack").onclick = () => sendMode(false);
 
-// ---- ◂ Back in the title bar: always there, goes one step back (Send -> Record -> Trim) ----
+// ---- ◂ Back in the title bar: always there, goes one step back (Send -> Record) ----
 function stepBackUpdate() {
   const b = $("stepBack"), body = document.body.classList;
   if (!body.contains("has-video")) b.hidden = true;
   else if (body.contains("send-mode")) { b.hidden = false; b.textContent = "◂ Back to record"; b.onclick = () => sendMode(false); }
-  else if (!trimMode) { b.hidden = false; b.textContent = "◂ Back to trim"; b.onclick = goTrim; }
-  else b.hidden = true; // trimming is the first step
+  else b.hidden = true; // recording is the first step (no trim step any more)
 }
 $("sendBtn").onclick = () => sendIt(false);
 $("sendRetry").onclick = () => sendIt(true);
